@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Croatia Tourism Demand Forecast</title>
+  <meta name="description" content="Monthly tourist nights in Croatia 2017–2026: seasonality, a tested forecast for 2026–2027 and a summer production plan." />
+  <meta property="og:title" content="Croatia Tourism Demand Forecast" />
+  <meta property="og:description" content="Monthly tourist nights in Croatia 2017–2026: seasonality, a tested forecast for 2026–2027 and a summer production plan." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191c22'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2300b894'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23191c22'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="back" href="https://ritic-portfolio.vercel.app/">← Portfolio</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Demand forecast · Tourist nights in Croatia · Jan 2017 – Aug 2026</p>
+      <h1>When Croatia's tourists arrive</h1>
+      <p class="lede">
+        Croatia's food and drink companies sell to almost <strong>95 million tourist nights</strong> a year, packed into a few summer weeks.
+        This page measures that seasonality from official monthly data, tests two forecasting methods on 2025, forecasts
+        <strong>2026–2027</strong>, and turns the forecast into a production plan for a summer drink.
+      </p>
+      <div class="verdict" role="list">
+        <div class="verdict-item" role="listitem"><span class="swatch s1"></span><span>July and August hold <strong>56%</strong> of the year's nights</span></div>
+        <div class="verdict-item" role="listitem"><span class="swatch s2"></span><span>Forecast missed 2025 by <strong>5.1%</strong></span></div>
+        <div class="verdict-item" role="listitem"><span class="swatch s3"></span><span><strong>96.5 million</strong> nights expected in 2027</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="kpi-h">
+      <div class="section-head">
+        <h2 id="kpi-h">The numbers at a glance</h2>
+        <p class="muted">Tourist nights in all tourist accommodation in Croatia.</p>
+      </div>
+      <div class="cards" id="kpiCards"></div>
+    </section>
+
+    <section aria-labelledby="explore-h" class="panel">
+      <div class="section-head row">
+        <div>
+          <h2 id="explore-h">Explore the data</h2>
+          <p class="muted" id="metricDesc"></p>
+        </div>
+        <div class="view-toggle" role="group" aria-label="View">
+          <button type="button" class="seg active" data-view="chart" aria-pressed="true">Chart</button>
+          <button type="button" class="seg" data-view="table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+      <div class="metric-picker" id="metricPicker" role="tablist" aria-label="View"></div>
+      
+      <div class="legend" id="legend"></div>
+      <div class="chart-box tall" id="explorerChartBox"><canvas id="explorerChart" role="img" aria-label="Interactive chart"></canvas></div>
+      <div class="table-wrap" id="explorerTable" hidden></div>
+      <p class="note" id="metricNote"></p>
+    </section>
+
+    <section aria-labelledby="find-h">
+      <div class="section-head">
+        <h2 id="find-h">Three findings</h2>
+        <p class="muted">What a drinks or food producer should take from the data.</p>
+      </div>
+      <article class="finding">
+        <div class="finding-text">
+          <span class="tag s1-tag">Finding 1</span>
+          <h3>Two months decide the year</h3>
+          <p>In 2022–2025, <b>July (27%)</b> and <b>August (29%)</b> held 56% of all tourist nights. An average August is <b>3.5×</b> an average month, and January is <b>0.08×</b>.</p>
+          <p>June and September add another 27%, so the four summer months carry over 80% of the year. COVID years (2020–2021) are left out of these averages.</p>
+        </div>
+        <div class="finding-chart">
+          <p class="chart-title">Seasonal index by month (1.00 = average month), 2022–2025</p>
+          <div class="chart-box "><canvas id="f1Chart" role="img" aria-label="Seasonal index: January 0.08, July 3.25, August 3.51"></canvas></div>
+        </div>
+      </article>
+      <article class="finding">
+        <div class="finding-text">
+          <span class="tag s2-tag">Finding 2</span>
+          <h3>A simple trend beats copying last year</h3>
+          <p>To test the method, 2025 was forecast using only data up to 2024. <b>Method B</b> (yearly trend × each month's usual share) missed by <b>5.1%</b> of volume, against <b>5.6%</b> for <b>Method A</b>, which copies the same month of 2024.</p>
+          <p>On the simple average of monthly errors (MAPE) the gap is wider: <b>6.3%</b> vs <b>9.2%</b>. Method A misses badly when Easter moves (March 2024 vs 2025), and Method B smooths that out.</p>
+        </div>
+        <div class="finding-chart">
+          <p class="chart-title">2025: actual tourist nights vs the two forecasts</p>
+          <div class="chart-box "><canvas id="f2Chart" role="img" aria-label="Backtest of 2025 monthly tourist nights: actual, method A and method B"></canvas></div>
+        </div>
+      </article>
+      <article class="finding">
+        <div class="finding-text">
+          <span class="tag s3-tag">Finding 3</span>
+          <h3>Heat and tourists arrive together</h3>
+          <p>Across all months, temperature and tourist nights move almost together (correlation <b>0.89</b>), because summer is both hot and busy.</p>
+          <p>Comparing summers with each other, hotter summers had somewhat more tourists (correlation <b>0.47</b> over seven summers). Tourist nights drive the volume, and temperature is a secondary signal, most useful for local demand during heatwaves.</p>
+        </div>
+        <div class="finding-chart">
+          <p class="chart-title">Summers (Jun–Sep): average coast temperature vs tourist nights</p>
+          <div class="chart-box "><canvas id="f3Chart" role="img" aria-label="Scatter of seven summers: temperature against tourist nights"></canvas></div>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="plan-h" class="panel">
+      <div class="section-head">
+        <h2 id="plan-h">From forecast to production plan, 2027</h2>
+        <p class="muted">Case study: a bottled summer drink sold in Croatia.</p>
+      </div>
+      <p class="assume"><b>Case-study assumptions:</b> 0.05 litres sold per tourist night, 1.5 million litres a month of local demand, 2.6 million litres of monthly capacity on regular shifts,
+        €0.30 per litre to produce, €0.12 extra per litre on overtime, €0.02 per litre per month to hold stock, and safety stock of 20% of next month's demand.
+        These are illustrative values; the tourist-night forecast is the real input.</p>
+      <div class="legend" id="planLegend"></div>
+      <div class="chart-box tall"><canvas id="planChart" role="img" aria-label="Monthly demand versus level and chase production in 2027"></canvas></div>
+      <div class="cost-row" id="costRow"></div>
+      <p class="note">A <b>level plan</b> produces the same amount every month and builds stock in spring for the July–August peak.
+        A <b>chase plan</b> produces what each month needs and pays overtime in summer. With these costs the chase plan is cheaper,
+        because a year of holding stock costs more than two months of overtime.</p>
+    </section>
+
+    <section aria-labelledby="method-h" class="method">
+      <div class="method-grid">
+        <div>
+          <h2 id="method-h">Method &amp; caveats</h2>
+          <ul class="caveats">
+            <li><b>Data.</b> Monthly nights in all tourist accommodation in Croatia (hotels, camps and private rooms), Jan 2017 – Aug 2026, from Eurostat. DZS compiles them from the eVisitor registration system.</li>
+            <li><b>COVID.</b> 2020 and 2021 are shown in the history and left out of all averages and growth rates.</li>
+            <li><b>Forecast.</b> 2026 full year = actual Jan–Aug ÷ the share of the year that Jan–Aug usually holds (82.3%). 2027 = 2026 × (1 + average growth 2022–2025, 1.7%). Each month = yearly total × its average share.</li>
+            <li><b>Temperature.</b> Monthly mean air temperature at 2 m, averaged over the Split, Zadar and Poreč grid points (NASA POWER reanalysis). It describes the coast, where most tourist nights are.</li>
+            <li><b>Plan.</b> The litres-per-night, capacity and cost figures are case-study assumptions, chosen to show the method.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Sources</h2>
+          <ul class="sources" id="sources"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Demand forecast · Croatia tourism · 2017–2027</span>
+    <span class="more"><a href="https://financial-benchmark.vercel.app/">Financial benchmark</a><a href="https://cedevita-brand-audit.vercel.app/">Cedevita brand audit</a><a href="https://croatia-price-tracker.vercel.app/">Supermarket price tracker</a><a href="https://food-acquisition-screen.vercel.app/">Food acquisition screen</a></span>
+  </footer>
+  <script src="vendor/chart.umd.js"></script>
+  <script src="data.js"></script>
+  <script src="common.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
