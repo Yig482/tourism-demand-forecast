@@ -10,5 +10,5 @@ window.SOURCES = [
   ["Tourism", "Eurostat: nights spent at tourist accommodation, monthly (tour_occ_nim)", "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table"],
   ["Tourism", "Croatian Bureau of Statistics (DZS): tourist arrivals and nights", "https://podaci.dzs.hr"],
   ["Climate", "NASA POWER: monthly mean temperature at 2 m", "https://power.larc.nasa.gov"],
-  ["Related", "Financial benchmark: Atlantic, Podravka, Kraš", "https://financial-benchmark.vercel.app"],
+  ["Related", "Financial benchmark: Atlantic, Podravka, Kraš", "https://financial-benchmark-chi.vercel.app"],
 ];
